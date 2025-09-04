@@ -1,0 +1,134 @@
+@import "tailwindcss";
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: "Montserrat", sans-serif;
+  font-optical-sizing: auto;
+  font-weight: 500;
+  font-style: normal;
+}
+
+h1 {
+  font-size: var(--text-2xl); /* 1.5rem (24px) */ 
+  line-height: var(--text-2xl--line-height); /* calc(2 / 1.5) */
+  font-weight: 700;
+}
+
+.heading {
+  font-size: var(--text-3xl); /* 1.5rem (24px) */ 
+  line-height: var(--text-2xl--line-height); /* calc(2 / 1.5) */
+  font-weight: 700;
+  width: 100%;
+}
+
+h2 {
+  margin-top: 0.3em;
+  font-size: var(--text-xl);
+  line-height: var(--text-xl--line-height);
+  font-weight: 700;
+}
+
+h3 {
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+p {
+  color: oklch(55.2% 0.016 285.938);
+}
+
+#map {
+  height: 100vh;
+}
+
+.text-success {
+  color: #039855;
+}
+
+.text-danger {
+  color: #D92D20;
+}
+
+.maplibregl-marker {
+  pointer-events: none;
+}
+
+.workshop-marker {
+  opacity: .6;
+}
+
+.workshop-marker:hover {
+  opacity: 1;
+}
+
+.bg-blue {
+  background-color: #005daf;
+}
+
+.bg-green {
+  background-color: #66a84c;
+}
+
+.bg-orange {
+  background-color: #DC8603;
+}
+
+.bg-red {
+  background-color: #C50204;
+}
+
+.workshop-marker-selected {
+  opacity: 1;
+}
+
+.text-blue {
+  color: #005daf;
+}
+
+.text-green {
+  color: #66a84c;
+}
+
+.text-orange {
+  color: #DC8603;
+}
+
+.text-red {
+  color: #C50204;
+}
+
+details {
+  border: 1px var(--color-zinc-300) var(--tw-border-style);
+  box-shadow: var(--shadow-md);
+}
+
+.apexcharts-toolbar {
+  display: none !important;
+}
+
+@media print {
+  .drawer {
+    width: 100vw;
+    overflow-y: hidden;
+    background: none;
+  }
+
+  .data-card, .print-button, .close-button, #switch-perspective, details, #map, .indicator-description, .zone-selector, .no-image, #reset-coords, #map-edit {
+    display: none;
+  }
+
+  .print {
+    display: block;
+  }
+
+  .drawer-thumbnail {
+    position: absolute;
+    height: 100vh;
+    object-fit: cover;
+    opacity: 0.15;
+    z-index: -1;
+    top: 50%;
+    transform: translate(0%, -50%);
+  }
+}
