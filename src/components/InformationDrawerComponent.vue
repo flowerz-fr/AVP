@@ -73,29 +73,29 @@ const indicator5Name = computed(() => {
                             <h3 class="m-0">
                                 {{ store.currentWorkshop.project }} - INB {{ store.currentWorkshop.inb }}
                             </h3>
-                            <p class="text-xs mb-4 italic">
+                            <p class="text-xs mb-1 italic">
                                 Fin de {{ store.currentWorkshop.project }} en {{ store.currentWorkshop.end }}
                             </p>
                         </div>
-                        
+
                         <!-- Bloc droit : select -->
-                        <SelectComponent 
-                            :options="store.zoneOptions" 
-                            @print="updatePrintDate" 
+                        <SelectComponent
+                            :options="store.zoneOptions"
+                            @print="updatePrintDate"
                         />
                     </div>
-                    
+
                     <div class="my-1">
-                        <p class="text-sm mb-4">{{ store.currentWorkshop.description }}</p>
+                        <p class="text-sm">{{ store.currentWorkshop.description }}</p>
                     </div>
                 <div>
-                    <div class="my-6">
+                    <div class="my-3">
                         <h1>Évolution sur la période</h1>
-                        <p class="text-xs mb-4">Mise à jour le {{ store.currentWorkshop.updateDate }}</p>
+                        <p class="text-xs mb-1">Mise à jour le {{ store.currentWorkshop.updateDate }}</p>
                         <span class="text-sm text-zinc-700">{{ store.currentWorkshop.updateContent }}</span>
                     </div>
                 </div>
-                <div class="my-6">
+                <div class="my-3">
                     <h1>Avancement</h1>
                     <div class="border-t border-gray-100">
                         <dl class="divide-y divide-gray-100">
