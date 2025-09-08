@@ -118,7 +118,7 @@ const indicator5Name = computed(() => {
                     <div class="my-3">
                         <h1>Évolution sur la période</h1>
                         <p class="text-xs mb-1">Mise à jour le {{ store.currentWorkshop.updateDate }}</p>
-                        <div class="text-sm text-zinc-700 whitespace-pre-line break-words">{{ store.currentWorkshop.updateContent }}</div>
+                        <div class="text-sm">{{ store.currentWorkshop.updateContent }}</div>
                     </div>
                 </div>
                 <div class="my-3">
