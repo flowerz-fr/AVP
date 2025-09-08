@@ -67,7 +67,7 @@ const workshopCoordinates = [
     workshop: "HAO SILO",
     x: -1.8789507853151974,
     y: 49.67835459716562,
-    image: "HAO",
+    image: "HAO SUD",
     color: "orange",
     description: "Le silo Haute Activité Oxyde assurait l'entreposage en vrac des coques, embouts et fines issus du cisaillage et de la dissolution des assemblages de combustible UOx (eau légère)"
   },
@@ -75,7 +75,7 @@ const workshopCoordinates = [
     workshop: "HAO NORD",
     x: -1.8792494400861983,
     y: 49.678927508185325,
-    image: "HAO",
+    image: "HAO SUD",
     color: "orange",
     description: "L'atelier Haute Activité Oxyde Nord assurait le déchargement et l'entreposage dans des paniers des assemblages de combustible UOx (eau légère)"
   },
@@ -83,7 +83,7 @@ const workshopCoordinates = [
     workshop: "HAO NV FILT",
     x: -1.8788788744330702,
     y: 49.67853679626833,
-    image: "HAO",
+    image: "HAO SUD",
     color: "orange",
     description: "L'atelier Haute Activité Oxyde Nouvelle Filtration assurait la filtration de la piscine 907 de l'atelier HAO SUD qui servait au conditionnement en curseurs des coques et embouts"
   },
@@ -147,7 +147,7 @@ const workshopCoordinates = [
     workshop: "SOC",
     x: -1.8801212374169438,
     y: 49.67805771038741,
-    image: "HAO",
+    image: "SOC",
     color: "orange",
     description: "Le Stockage Organisé des Coques (SOC) assure l'entreposage en piscine de curseurs contenant les coques et embouts issus du cisaillage des assemblages de combustiles usés"
   },

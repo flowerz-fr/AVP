@@ -18,6 +18,14 @@ const printDate = ref("blank")
 const showThumbnail = ref("")
 const emit = defineEmits(["closeDrawer"])
 
+const showImagePopup = ref(false)
+const openImagePopup = () => {
+    showImagePopup.value = true
+}
+const closeImagePopup = () => {
+    showImagePopup.value = false
+}
+
 const onCloseButtonClicked = () => {
     store.dismountWorkshop()
     emit("closeDrawer")
@@ -60,8 +68,26 @@ const indicator5Name = computed(() => {
     <Transition>
         <div v-if="props.isDrawerOpen"
             class="drawer absolute top-0 left-0 h-screen bg-white w-1/4 shadow-md pointer-events-auto border-r border-r-zinc-300 overflow-y-scroll resize-x">
-            <img :src="'/src/assets/images/' + store.currentWorkshop.image + '.jpg'" class="w-full drawer-thumbnail" :class="showThumbnail"
-                :alt="store.currentWorkshop.image">
+            <!-- Miniature cliquable -->
+            <img
+                :src="'/src/assets/images/' + store.currentWorkshop.image + '.jpg'"
+                class="w-full drawer-thumbnail cursor-pointer max-h-70 object-contain mx-auto"
+                :class="showThumbnail"
+                :alt="store.currentWorkshop.image"
+                @click="openImagePopup"
+            />
+            <!-- Pop-up image grand format -->
+            <div v-if="showImagePopup" class="fixed inset-0 z-50 flex items-center justify-center bg-black bg-opacity-70">
+                <img
+                    :src="'/src/assets/images/' + store.currentWorkshop.image + '.jpg'"
+                    class="max-w-3xl max-h-[80vh] rounded shadow-lg"
+                    :alt="store.currentWorkshop.image"
+                />
+                <button
+                    class="absolute top-4 right-4 bg-white rounded-full px-3 py-1 shadow"
+                    @click="closeImagePopup"
+                >Fermer</button>
+            </div>
             <div class="px-8 pt-4 w-full">
                 <CloseButtonComponent @action="onCloseButtonClicked" />
                     <div class="flex items-start justify-between">
