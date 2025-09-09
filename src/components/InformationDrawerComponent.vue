@@ -62,6 +62,33 @@ const indicator4Name = computed(() => {
 const indicator5Name = computed(() => {
     return store.currentWorkshop.project == "DEM" ? "" : (store.currentWorkshop.totIndicator5 != "" ? store.currentWorkshop.totIndicator5 : "")
 })
+const updateContentWithBr = computed(() => {
+    if (!store.currentWorkshop.updateContent) return ""
+    return store.currentWorkshop.updateContent
+        .replace(/\\n/g, "<br>")
+        .replace(/\n/g, "<br>")
+})
+
+// Gestion du "voir plus"
+const showAllUpdateContent = ref(false)
+const maxLines = 2
+
+const updateContentLines = computed(() => {
+    // Découpe le texte en lignes (sur <br>)
+    return updateContentWithBr.value.split('<br>')
+})
+
+const displayedUpdateContent = computed(() => {
+    if (showAllUpdateContent.value) {
+        return updateContentWithBr.value
+    }
+    // Affiche seulement les 2 premières lignes
+    return updateContentLines.value.slice(0, maxLines).join('<br>')
+})
+
+const hasMoreLines = computed(() => {
+    return updateContentLines.value.length > maxLines
+})
 </script>
 
 <template>
@@ -112,14 +139,20 @@ const indicator5Name = computed(() => {
                     </div>
 
                     <div class="my-1">
-                        <p class="text-sm">{{ store.currentWorkshop.description }}</p>
+                        <p class="text-sm ">{{ store.currentWorkshop.description }}</p>
                     </div>
                 <div>
                     <div class="my-3">
-                        <h1>Évolution sur la période</h1>
-                        <p class="text-xs mb-1">Mise à jour le {{ store.currentWorkshop.updateDate }}</p>
-                        <div class="text-sm">{{ store.currentWorkshop.updateContent }}</div>
-                    </div>
+                      <h1>Évolution sur la période</h1>
+                      <p class="text-xs mb-1">Mise à jour le {{ store.currentWorkshop.updateDate }}</p>
+                      <div class="text-sm" v-html="displayedUpdateContent"></div>
+                      <span v-if="hasMoreLines && !showAllUpdateContent" class="text-blue-600 text-xs cursor-pointer select-none" @click="showAllUpdateContent = true">
+                      ...voir plus
+                      </span>
+                      <span v-if="showAllUpdateContent && hasMoreLines" class="text-blue-600 text-xs cursor-pointer select-none ml-2" @click="showAllUpdateContent = false">
+                      réduire
+                      </span>
+                  </div>
                 </div>
                 <div class="my-3">
                     <h1>Avancement</h1>
