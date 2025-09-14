@@ -12,10 +12,10 @@ const chartConfig = {
         {
             name: "Précédente mise à jour",
             data: [
-                store.currentOldWorkshop.indicator1 * 100 / store.currentOldWorkshop.totIndicator1,
-                store.currentOldWorkshop.indicator2 * 100 / store.currentOldWorkshop.totIndicator2,
-                store.currentOldWorkshop.indicator3 * 100 / store.currentOldWorkshop.totIndicator3,
-                store.currentOldWorkshop.indicator4 * 100 / store.currentOldWorkshop.totIndicator4
+                store.currentOldWorkshop.indicator1 / store.currentOldWorkshop.totIndicator1 * 100,
+                store.currentOldWorkshop.indicator2 / store.currentOldWorkshop.totIndicator2 * 100,
+                store.currentOldWorkshop.indicator3 / store.currentOldWorkshop.totIndicator3 * 100,
+                store.currentOldWorkshop.indicator4 / store.currentOldWorkshop.totIndicator4 * 100
             ],
         }
     ],
@@ -117,20 +117,20 @@ const refresh = () => {
     chart.updateSeries([
         {
             data: [
-                formatToPercent(store.currentOldWorkshop.indicator1 * 100 / store.currentOldWorkshop.totIndicator1),
-                formatToPercent(store.currentOldWorkshop.indicator2 * 100 / store.currentOldWorkshop.totIndicator2),
-                formatToPercent(store.currentOldWorkshop.indicator3 * 100 / store.currentOldWorkshop.totIndicator3),
-                formatToPercent(store.currentOldWorkshop.indicator4 * 100 / store.currentOldWorkshop.totIndicator4)
+                formatToPercent(store.currentOldWorkshop.indicator1 / store.currentOldWorkshop.totIndicator1 * 100),
+                formatToPercent(store.currentOldWorkshop.indicator2 / store.currentOldWorkshop.totIndicator2 * 100),
+                formatToPercent(store.currentOldWorkshop.indicator3 / store.currentOldWorkshop.totIndicator3 * 100),
+                formatToPercent(store.currentOldWorkshop.indicator4 / store.currentOldWorkshop.totIndicator4 * 100)
             ]
         }
     ])
     chart.appendSeries({
         name: "Dernière mise à jour",
         data: [
-            formatToPercent(store.currentOldWorkshop.indicator1 * 100 / store.currentOldWorkshop.totIndicator1 - formatToPercent(store.currentOldWorkshop.indicator1 * 100 / store.currentOldWorkshop.totIndicator1)),
-            formatToPercent(store.currentWorkshop.indicator2 * 100 / store.currentWorkshop.totIndicator2 - formatToPercent(store.currentOldWorkshop.indicator2 * 100 / store.currentOldWorkshop.totIndicator2)),
-            formatToPercent(store.currentWorkshop.indicator3 * 100 / store.currentWorkshop.totIndicator3 - formatToPercent(store.currentOldWorkshop.indicator3 * 100 / store.currentOldWorkshop.totIndicator3)),
-            formatToPercent(store.currentWorkshop.indicator4 * 100 / store.currentWorkshop.totIndicator4 - formatToPercent(store.currentOldWorkshop.indicator4 * 100 / store.currentOldWorkshop.totIndicator4))
+            formatToPercent(store.currentOldWorkshop.indicator1 / store.currentOldWorkshop.totIndicator1 * 100 - formatToPercent(store.currentOldWorkshop.indicator1 / store.currentOldWorkshop.totIndicator1 * 100)),
+            formatToPercent(store.currentWorkshop.indicator2 / store.currentWorkshop.totIndicator2 * 100 - formatToPercent(store.currentOldWorkshop.indicator2 / store.currentOldWorkshop.totIndicator2 * 100)),
+            formatToPercent(store.currentWorkshop.indicator3 / store.currentWorkshop.totIndicator3 * 100 - formatToPercent(store.currentOldWorkshop.indicator3 / store.currentOldWorkshop.totIndicator3 * 100)),
+            formatToPercent(store.currentWorkshop.indicator4 / store.currentWorkshop.totIndicator4 * 100 - formatToPercent(store.currentOldWorkshop.indicator4 / store.currentOldWorkshop.totIndicator4 * 100))
         ]
     })
 }

@@ -378,7 +378,7 @@ const workshopBuildings = [
         color: GREEN
     },
     {
-        id: "SILO130",
+        id: "RCDSILO130",
         body: {
             'type': 'geojson',
             'data': {
@@ -399,7 +399,7 @@ const workshopBuildings = [
         color: BLUE
     },
     {
-        id: "SILO115",
+        id: "RCDSILO115",
         body: {
             'type': 'geojson',
             'data': {
@@ -424,7 +424,7 @@ const workshopBuildings = [
         color: BLUE
     },
     {
-        id: "RCB",
+        id: "RCDRCB",
         body: {
             'type': 'geojson',
             'data': {
@@ -528,7 +528,7 @@ const workshopBuildings = [
         color: ORANGE
     },
     {
-        id: "SOC",
+        id: "RCDSOC",
         body: {
             'type': 'geojson',
             'data': {
@@ -590,7 +590,7 @@ var isDragging = false
 var map
 var markerElList = []
 var startCoords = [-1.878, 49.678638] // lon, lat
-
+// [4.722096432069691, 44.32930748102066] coordonnées du site du Tricastin
 const resetObjectSelection = () => {
     markerElList.forEach((markerEl) => {
         markerEl.children[0].classList.remove("workshop-marker-selected")

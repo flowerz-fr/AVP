@@ -98,7 +98,7 @@ const hasMoreLines = computed(() => {
             <!-- Miniature cliquable -->
             <img
                 :src="'/src/assets/images/' + store.currentWorkshop.image + '.jpg'"
-                class="w-full drawer-thumbnail cursor-pointer max-h-70 object-contain mx-auto"
+                class="w-full drawer-thumbnail cursor-pointer max-h-60 object-contain mx-auto"
                 :class="showThumbnail"
                 :alt="store.currentWorkshop.image"
                 @click="openImagePopup"
